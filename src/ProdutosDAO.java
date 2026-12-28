@@ -22,6 +22,7 @@ public class ProdutosDAO {
     PreparedStatement prep;
     ResultSet resultset;
     ArrayList<ProdutosDTO> listagem = new ArrayList<>();
+    ArrayList<ProdutosDTO> listagemVendas = new ArrayList<>();
     
     public void cadastrarProduto (ProdutosDTO produto){
         conn = new conectaDAO().connectDB();
@@ -92,6 +93,38 @@ public class ProdutosDAO {
         }
     }
     
-        
+     
+    public ArrayList<ProdutosDTO> listarProdutosVendidos(){
+        conn = new conectaDAO().connectDB();
+        String [] colunas = {"ID", "Nome", "Valor", "Status"};
+        String select = "SELECT * FROM produtos WHERE status = ?";
+     
+            try {
+                prep = conn.prepareStatement(select);  
+                prep.setString(1, "Vendido");                
+                resultset = prep.executeQuery();
+                
+                while(resultset.next()){
+                    int id = resultset.getInt("id");
+                    String nome = resultset.getString("nome");
+                    int valor = resultset.getInt("valor");
+                    String status = resultset.getString("status");
+                    
+                    ProdutosDTO venda = new ProdutosDTO();
+                    
+                    venda.setId(id);
+                    venda.setNome(nome);
+                    venda.setValor(valor);
+                    venda.setStatus(status);
+                    
+                    listagemVendas.add(venda);
+                }
+                    
+            } catch (SQLException ex) {
+                    System.out.println("Erro: " + ex.getMessage());
+            }            
+        return listagemVendas;
+    }
+    
 }
 
