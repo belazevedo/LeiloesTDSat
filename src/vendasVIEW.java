@@ -94,6 +94,8 @@ public class vendasVIEW extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
+        listagemVIEW tela = new listagemVIEW();
+        tela.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnVoltarActionPerformed
 
@@ -141,7 +143,25 @@ public class vendasVIEW extends javax.swing.JFrame {
 
 
     private void listarVendas(){
-        
+        try {
+            ProdutosDAO produtosdao = new ProdutosDAO();
+            
+            DefaultTableModel model = (DefaultTableModel) listaVendas.getModel();
+            model.setNumRows(0);
+            
+            ArrayList<ProdutosDTO> listagemVendas = produtosdao.listarProdutosVendidos();
+            
+            for(int i = 0; i < listagemVendas.size(); i++){ 
+                model.addRow(new Object[]{
+                    listagemVendas.get(i).getId(),
+                    listagemVendas.get(i).getNome(),
+                    listagemVendas.get(i).getValor(),
+                    listagemVendas.get(i).getStatus()
+                });
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro: " + e.getMessage());
+        }
         
     }
     
