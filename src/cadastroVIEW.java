@@ -14,6 +14,8 @@ public class cadastroVIEW extends javax.swing.JFrame {
      */
     public cadastroVIEW() {
         initComponents();
+        conectaDAO conexao = new conectaDAO();
+        conexao.connectDB();
     }
 
     /**
