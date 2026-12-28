@@ -18,11 +18,15 @@ import javax.swing.JOptionPane;
 public class conectaDAO {
     
     public Connection connectDB(){
+        
+        String usuario = System.getenv("DB_USER");
+        String senha = System.getenv("DB_PASSWORD");
+                
         Connection conn = null;
         
         try {
-        
-            conn = DriverManager.getConnection("jdbc:mysql://localhost/uc11?user=root&password=");
+            conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/leiloestdsat", usuario, senha);         
+            System.out.println("Conexão realizada com sucesso.");
             
         } catch (SQLException erro){
             JOptionPane.showMessageDialog(null, "Erro ConectaDAO" + erro.getMessage());
